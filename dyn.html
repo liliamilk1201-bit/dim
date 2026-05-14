@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Створення візуальних компонентів</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <h3>Варіант 12</h3>
+  
+  <!-- Виправлено id та назву функції -->
+  Введіть розмір: <input type="number" id="vectorsize" value="3">
+  <button onclick="createInputFields()">Створити поля</button>
+  
+  <br><br>
+
+  <!-- Додано правильні контейнери для векторів -->
+  <p>Вектор 1:</p>
+  <div id="vector1"></div>
+  
+  <p>Вектор 2:</p>
+  <div id="vector2"></div>
+  <br>
+  
+  <!-- Кнопки для виконання завдань -->
+  <button onclick="task1()">1. Випадкові числа</button>
+  <button onclick="task2()">2. Знайти норму</button>
+  <button onclick="task3()">3. Нормувати</button>
+  <button onclick="task4()">4. Добуток елементів</button>
+  <button onclick="task5()">5. Покоординатний добуток</button>
+  
+  <p><b>Результат:</b> <span id="res">...</span></p>
+
+  <script>
+    // Функція для створення полів вводу відповідно до розміру вектора
+    function createInputFields() {
+       // Отримуємо значення з input "vectorsize" і перетворюємо його на число
+      const vectorsize = parseInt(document.getElementById("vectorsize").value);
+      // Знаходимо контейнер, де будуть розміщені поля вводу
+      const vector1Container = document.getElementById("vector1");
+      const vector2Container = document.getElementById("vector2");
+      // Очищаємо контейнер, щоб не дублювати поля при повторному натисканні
+      vector1Container.innerHTML = "";
+      vector2Container.innerHTML = "";
+        // Цикл для створення потрібної кількості полів вводу
+      for (let i = 0; i < vectorsize; i++) {
+          // Створюємо елемент для Вектора 1
+          let input1 = document.createElement("input");
+          // Встановлюємо ім'я поля (наприклад v[0], v[1], ...)
+          input1.name = `v1[${i}]`; 
+          // Задаємо ширину поля у пікселях
+          input1.style.width = "50px"; 
+          // Початкове значення поля дорівнює індексу (0,1,2,...)
+          input1.value = 2;
+          // Додаємо поле у контейнер
+          vector1Container.appendChild(input1);
+          // Додаємо розрив рядка після кожного поля
+          vector1Container.appendChild(document.createElement("br"));
+
+          // Створюємо елемент для Вектора 2
+          let input2 = document.createElement("input");
+          input2.name = `v2[${i}]`;
+          input2.style.width = "50px";
+          input2.value = 3;
+          vector2Container.appendChild(input2);
+          vector2Container.appendChild(document.createElement("br"));
+      }
+    }  
+
+    // 1. Заповнити випадковими числами
+    function task1() {
+        // Отримуємо всі елементи <input> всередині контейнерів з id "vector1" та "vector2" та зберігаємо їх у змінних inputs1 та inputs2 відповідно
+      let inputs1 = document.getElementById("vector1").getElementsByTagName('input');
+      let inputs2 = document.getElementById("vector2").getElementsByTagName('input');
+      // Проходимо по кожному полю і заповнюємо його випадковим числом від 1 до 10
+      for (let i = 0; i < inputs1.length; i++) {
+        inputs1[i].value = Math.floor(Math.random() * 10) + 1; 
+        inputs2[i].value = Math.floor(Math.random() * 10) + 1; 
+      }
+    }
+
+    // 2. Знайти норму (Вектор 1)
+    function task2() {
+        // Отримуємо всі елементи <input> всередині контейнера з id "vector1"
+      let inputs1 = document.getElementById("vector1").getElementsByTagName('input');
+      let sum = 0;
+      // Проходимо по кожному полю і обчислюємо суму квадратів значень, зберігаючи результат у змінній sum
+      for (let i = 0; i < inputs1.length; i++) {
+        let val = Number(inputs1[i].value);
+        sum += val * val; 
+      }
+      document.getElementById("res").innerText = Math.sqrt(sum); 
+    }
+
+    // 3. Нормувати (Вектор 1)
+    function task3() {
+        // Отримуємо всі елементи <input> всередині контейнера з id "vector1"
+      let inputs1 = document.getElementById("vector1").getElementsByTagName('input');
+      let sum = 0;
+      // Проходимо по кожному полю і обчислюємо суму квадратів значень, зберігаючи результат у змінній sum
+      for (let i = 0; i < inputs1.length; i++) {
+        let val = Number(inputs1[i].value);
+        sum += val * val;
+      }
+      
+      let norm = Math.sqrt(sum);
+      // Проходимо по кожному полю і ділимо його значення на норму, щоб нормувати вектор
+      for (let i = 0; i < inputs1.length; i++) {
+        inputs1[i].value = Number(inputs1[i].value) / norm;
+      }
+      document.getElementById("res").innerText = "Вектор 1 нормовано";
+    }
+
+    // 4. Добуток елементів (Вектор 1)
+    function task4() {
+        // Отримуємо всі елементи <input> всередині контейнера з id "vector1"
+      let inputs1 = document.getElementById("vector1").getElementsByTagName('input');
+      let p = 1;
+      // Проходимо по кожному полю і обчислюємо добуток всіх елементів, зберігаючи результат у змінній p
+      for (let i = 0; i < inputs1.length; i++) {
+        p *= Number(inputs1[i].value);
+      }
+      document.getElementById("res").innerText = p;
+    }
+
+    // 5. Покоординатний добуток (Вектор 1 * Вектор 2)
+    function task5() {
+      // Отримуємо всі елементи <input> всередині контейнера з id "vector1" та "vector2"
+      let inputs1 = document.getElementById("vector1").getElementsByTagName('input');
+      let inputs2 = document.getElementById("vector2").getElementsByTagName('input');
+      let arr = [];
+      // Проходимо по кожному полю і обчислюємо добуток відповідних елементів з обох векторів, додаючи результат у масив
+      for (let i = 0; i < inputs1.length; i++) {
+        let prod = Number(inputs1[i].value) * Number(inputs2[i].value);
+        arr.push(prod);
+      }
+      document.getElementById("res").innerText = arr.join(" ; ");
+    }
+  </script>
+</body>
+
+</html>
